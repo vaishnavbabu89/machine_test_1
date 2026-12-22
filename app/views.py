@@ -19,3 +19,10 @@ def all(request):
     data=Food.objects.all()
     obj=FoodSerializer(data,many=True)
     return Response(obj.data)
+
+""" delete the item"""
+@api_view(["DELETE"])
+def item_delete(request,id):
+    data=Food.objects.get(id=id)
+    data.delete()
+    return Response("deleted")
