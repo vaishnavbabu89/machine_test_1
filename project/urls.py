@@ -22,6 +22,7 @@ urlpatterns = [
     path("search/",views.register),
     path("delete/<int:id>/",views.item_delete),
     path("update/<int:id>/",views.update),
-    path("all/",views.all)
+    path("all/",views.all),
+    path("register/",views.register)
 
 ]
