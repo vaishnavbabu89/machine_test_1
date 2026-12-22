@@ -15,7 +15,7 @@ class FoodSerializer(serializers.ModelSerializer):
     def create(self,validated_data):
         category_data=validated_data.pop("category")
         category=Category.objects.create(**category_data)
-        food=Food.objects.create(Category=category,**validated_data)
+        food=Food.objects.create(category=category,**validated_data)
         return food
 
     def update(self, instance, validated_data):

@@ -41,7 +41,7 @@ def update(request,id):
 @api_view(["GET"])
 def search(request):
     search=request.GET.get("name")
-    data=Food.objects.filter(f_name__icontains="search")
+    data=Food.objects.filter(f_name__icontains=search)
     if data:
         obj=FoodSerializer(data)
         return Response(obj.data)
