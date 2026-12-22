@@ -42,7 +42,5 @@ def update(request,id):
 def search(request):
     search=request.GET.get("name")
     data=Food.objects.filter(f_name__icontains=search)
-    if data:
-        obj=FoodSerializer(data)
-        return Response(obj.data)
-    return Response("not haveing that item")
+    obj=FoodSerializer(data)
+    return Response(obj.data)
