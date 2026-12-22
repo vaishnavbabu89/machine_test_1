@@ -26,3 +26,14 @@ def item_delete(request,id):
     data=Food.objects.get(id=id)
     data.delete()
     return Response("deleted")
+
+"""update"""
+@api_view(["PUT"])
+def update(request,id):
+    data=Food.objects.get(id=id)
+    obj=FoodSerializer(data,data=request.data,partial=True)
+    if obj.is_valid():
+        obj.save()
+        return Response("edited")
+    return Response(obj.errors)
+
