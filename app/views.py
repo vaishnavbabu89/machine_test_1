@@ -13,3 +13,9 @@ def register(request):
         return Response(obj.data)
     return Response(obj.errors)
 
+"""view all"""
+@api_view(["GET"])
+def all(request):
+    data=Food.objects.all()
+    obj=FoodSerializer(data,many=True)
+    return Response(obj.data)
